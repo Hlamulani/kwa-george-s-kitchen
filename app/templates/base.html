@@ -3,13 +3,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}Restaurant{% endblock %}</title>
+  <title>{% block title %}Kwa George’s Kitchen{% endblock %}</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .brand-name { font-family: Poppins, Arial, sans-serif; font-weight: 700; font-size: 1.15rem; line-height: 1.05; color: #FFF4E3; }
+    .brand-sub { font-family: Poppins, Arial, sans-serif; font-weight: 500; font-size: 0.6rem; letter-spacing: 0.4em; color: #F26B21; }
+  </style>
 </head>
 <body class="bg-light">
-  <nav class="navbar navbar-expand navbar-dark bg-dark">
+  <nav class="navbar navbar-expand navbar-dark" style="background: #1E1B18">
     <div class="container">
-      <a class="navbar-brand" href="{{ url_for('menu.index') }}">Restaurant</a>
+      <a class="navbar-brand brand" href="{{ url_for('menu.index') }}">
+        <svg width="38" height="38" viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="48" fill="#F26B21"/>
+          <path d="M50 22 C58 34 70 42 70 58 C70 70 61 78 50 78 C39 78 30 70 30 58 C30 50 34 45 38 40 C39 46 42 49 45 49 C44 40 45 30 50 22 Z" fill="#FFF4E3"/>
+          <path d="M50 54 C55 60 58 63 58 68 C58 73 54 76 50 76 C46 76 42 73 42 68 C42 63 46 59 50 54 Z" fill="#F26B21"/>
+        </svg>
+        <span>
+          <span class="brand-name d-block">Kwa George’s</span>
+          <span class="brand-sub d-block">KITCHEN</span>
+        </span>
+      </a>
       <div class="navbar-nav ms-auto">
         <a class="nav-link" href="{{ url_for('cart.view_cart') }}">
           Cart {% if cart_count %}<span class="badge bg-warning text-dark">{{ cart_count }}</span>{% endif %}
